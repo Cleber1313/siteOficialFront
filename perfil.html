@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil - Forum Rap-BR</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .post-media { max-width: 100%; height: auto; border-radius: 8px; margin-top: 10px; }
+    .like-btn {background:none;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;transition:0.3s;}
+    .like-btn.liked {color:#e91e63;}
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <img src="logo.oficial.png" alt="Logo Rap-BR">
+  <nav class="nav_header">
+    <ul class="menu">
+      <li class="options"><a href="index.html">Home</a></li>
+      <li class="options"><a href="comunidade.html">Comunidade</a></li>
+      <li class="options"><a href="regras.html">Regras</a></li>
+      <li class="lifoco"><a href="perfil.html">Perfil</a></li>
+      <li class="options"><a href="entrar.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card-perfil">
+    <img src="https://via.placeholder.com/150?text=MC" alt="Foto de perfil" class="foto-usuario" id="fotoPerfil">
+    <div class="info-perfil">
+      <h2 class="nome-usuario" id="nomeUsuario">@mc_lendario</h2>
+      <span class="nome-completo" id="nomeCompleto">MC Lendário da Sul</span>
+      <p class="bio-perfil" id="bioUsuario">Rapper, compositor e ativista. O Rap é a voz da rua. A arte salva. Minha missão é passar a visão.</p>
+      <a href="editar_perfil.html" class="btn-editar-perfil" id="btnEditar" >Editar Perfil</a>
+    </div>
+  </div>
+
+  <section class="section-posts">
+    <h2>Posts de <span id="userPostTitle">@mc_lendario</span></h2>
+    <div class="feed" id="postsUsuario">
+      
+      <article class="post-card">
+        <div class="post-header">
+          <img src="https://via.placeholder.com/150?text=MC" alt="@mc_lendario">
+          <div class="user-info">
+            <h4>@mc_lendario</h4>
+            <span>25/11/2025, 09:00</span>
+          </div>
+        </div>
+        <div class="post-content">A batida de hoje foi insana! Quem aí tá ligado no boom-bap dos anos 90?</div>
+        <img src="https://via.placeholder.com/680x300?text=BoomBap+Beat" class="post-media" style="max-height:400px;">
+        <div class="post-actions">
+          <button class="like-btn">
+            <span class="like-icon">❤️</span> <span>99 Curtidas</span>
+          </button>
+          <button class="comment-btn">Comentários (10)</button>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-header">
+          <img src="https://via.placeholder.com/150?text=MC" alt="@mc_lendario">
+          <div class="user-info">
+            <h4>@mc_lendario</h4>
+            <span>24/11/2025, 18:30</span>
+          </div>
+        </div>
+        <div class="post-content">Pensando em novas rimas para o próximo EP. A inspiração vem da luta diária e da poesia do asfalto.</div>
+        <div class="post-actions">
+          <button class="like-btn liked">
+            <span class="like-icon">❤️</span> <span>120 Curtidas</span>
+          </button>
+          <button class="comment-btn">Comentários (2)</button>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+</div>
+
+<footer class="rodape">
+  <p>© 2025 Forum Rap-BR | Feito por Clebinho underground</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,895 @@
+/* ========================================
+   FORUM RAP-BR – CSS OFICIAL 2025 (SEM DOURADO)
+   Paleta: bege + marrom puro
+   ======================================== */
+
+:root {
+  --bege: #cccccc;
+  --marrom: #472b1b;
+  --marrom-escuro: #240f02;
+  --preto: #1a1919;
+  --texto: #eeeeee;
+  --texto-claro: #bbbbbb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background: rgba(241, 238, 234, 0.993);
+  color: var(--texto);
+  line-height: 1.5;
+  padding-top: 8rem;
+  padding-bottom: 6rem;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ============= HEADER ============= */
+.header {
+  background: rgb(240, 238, 233);
+  border-bottom: 12px solid var(--marrom);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3.5rem;
+  z-index: 1000;
+  box-shadow: 0 10px 20px rgba(66, 66, 66, 0.5);
+}
+
+.header img {
+  width: 340px;
+  margin-top:6rem ;
+}
+
+.menu {
+  display: flex;
+  gap: 1.4rem;
+  list-style: none;
+}
+
+.menu a {
+  color: var(--marrom);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.65rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 0.8rem;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--bege);
+  background: var(--marrom);
+}
+
+.lifoco a {
+  font-weight: bold;
+}
+
+.lifoco a::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 70%;
+  height: 3px;
+  background: var(--marrom-escuro);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* ============= CONTAINER ============= */
+.container {
+  max-width: 710px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ============= FORMULÁRIO DE POST ============= */
+.form_post {
+  background: var(--preto);
+  border: 2px solid var(--marrom);
+  border-radius: 1.8rem;
+  padding: 2.8rem;
+  margin: 2rem 0;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid var(--bege);
+  object-fit: cover;
+}
+
+.user-info strong {
+  color: var(--bege);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.post-text {
+  width: 100%;
+  min-height: 70px;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-size: 1.55rem;
+  color: var(--texto);
+  outline: none;
+}
+
+.post-text::placeholder {
+  color: #bdac854b;
+}
+
+.action-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  border-top: 2px solid var(--bege);
+  margin-top: 10px;
+}
+
+.button_midia {
+  color: var(--marrom);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.button_midia:hover {
+  color: var(--bege);
+}
+
+.post-button {
+  background: var(--marrom);
+  color: var(--texto);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 2rem;
+  font-weight: bold;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.post-button:hover {
+  background: rgb(95, 48, 4);
+  color: var(--bege);
+}
+.post-button:active {
+  background: rgba(19, 9, 0, 0.315);
+  color: var(--bege);
+}
+
+/* ============= FEED DE POSTS ============= */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 3rem;
+}
+
+.post-card {
+  background: var(--preto);
+  border: 2px solid var(--marrom);
+  border-radius: 1.6rem;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.post-header {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(71, 43, 27, 0.15);
+}
+
+.post-header img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--bege);
+  object-fit: cover;
+}
+
+.post-header .user-info h4 {
+  color: var(--bege);
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: bold;
+}
+
+.post-header .user-info span {
+  color: #aaa;
+  font-size: 1.2rem;
+}
+
+.post-content {
+  padding: 12px;
+  font-size: 1.45rem;
+}
+.post-media {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+
+.post-actions {
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-around;
+  background: rgba(0, 0, 0, 0.3);
+  border-top: 1px solid var(--marrom);
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.9rem;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.post-actions button:hover {
+  background: rgba(71, 43, 27, 0.3);
+  color: var(--bege);
+}
+
+/* ============= PÁGINA COMUNIDADE ============= */
+.page-title {
+  color: var(--marrom);
+  text-align: center;
+  font-size: 3.2rem;
+  margin: 3rem 0 2.5rem;
+  font-weight: 700;
+}
+
+.section-users h2 {
+  color: var(--marrom);
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--marrom);
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.user-item {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  background: var(--marrom-escuro);
+  padding: 1.4rem;
+  border-radius: 1.4rem;
+  border-left: 4px solid var(--marrom);
+  transition: all 0.3s ease;
+}
+
+.user-item:hover {
+  border-left-color: var(--bege);
+  transform: translateX(6px);
+}
+
+.user-item.mod {
+  border-left-color: var(--bege);
+  background: rgba(71, 43, 27, 0.35);
+}
+
+.user-item img {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 3px solid var(--bege);
+  object-fit: cover;
+}
+
+.user-info h3 {
+  color: var(--bege);
+  font-size: 1.7rem;
+  margin: 0 0 0.4rem 0;
+}
+
+.user-info p {
+  color: var(--texto-claro);
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+/* ============= PÁGINA REGRAS ============= */
+.regras-card {
+  background: var(--marrom-escuro);
+  border: 2px solid var(--marrom);
+  border-radius: 1.8rem;
+  padding: 2.4rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.title_regras {
+  color: var(--marrom);
+  font-size: 2.8rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.regra {
+  color: var(--marrom);
+  font-size: 2rem;
+  margin: 3rem 0 1.4rem;
+  font-weight: 700;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--marrom);
+}
+
+.content p {
+  font-size: 1.55rem;
+  margin-bottom: 1.4rem;
+  text-align: justify;
+  color: var(--texto);
+}
+
+.content p strong {
+  color: var(--bege);
+}
+
+.penalidades {
+  background: rgba(71, 43, 27, 0.2);
+  padding: 1.6rem;
+  border-radius: 1.2rem;
+  border-left: 4px solid var(--marrom);
+  margin: 2rem 0;
+}
+
+.penalidades li {
+  font-size: 1.55rem;
+  margin-bottom: 1rem;
+  color: var(--texto);
+}
+
+.penalidades li strong {
+  color: var(--bege);
+}
+
+
+/* ============= PÁGINA PERFIL DO USUÁRIO ============= */
+.card-perfil {
+  background: var(--marrom-escuro);
+  border: 2px solid var(--marrom);
+  border-radius: 1.8rem;
+  padding: 2.4rem;
+  margin: 2rem 0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.card-perfil:hover {
+  border-color: var(--bege);
+  transform: translateY(-6px);
+}
+
+.foto-usuario {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 5px solid var(--bege);
+  object-fit: cover;
+  margin-bottom: 1.6rem;
+}
+
+.info-perfil {
+  margin-bottom: 1.8rem;
+}
+
+.nome-usuario {
+  color: var(--bege);
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin: 0.8rem 0;
+}
+
+.email,
+.membro-desde {
+  color: var(--texto-claro);
+  font-size: 1.5rem;
+  margin: 0.6rem 0;
+}
+
+.bio {
+  background: rgba(71,43,27,0.25);
+  color: var(--texto);
+  font-size: 1.6rem;
+  padding: 1.6rem;
+  border-radius: 1.4rem;
+  margin: 2rem 0;
+  line-height: 1.6;
+}
+
+.btn-editar {
+  display: inline-block;
+  background: var(--marrom);
+  color: var(--bege);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.6rem;
+  padding: 1rem 3rem;
+  border-radius: 3rem;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.btn-editar:hover {
+  background: var(--bege);
+  color: var(--marrom-escuro);
+  transform: translateY(-3px);
+}
+
+/* Seção de posts do usuário */
+.secao-posts {
+  margin-top: 4rem;
+}
+
+.titulo-secao {
+  color: var(--marrom);
+  font-size: 2.4rem;
+  margin-bottom: 2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 3px solid var(--marrom);
+}
+
+.feed-perfil {
+  min-height: 200px;
+  background: var(--marrom-escuro);
+  border-radius: 1.4rem;
+  padding: 2rem;
+  border: 2px solid var(--marrom);
+}
+
+.sem-posts {
+  color: var(--texto-claro);
+  text-align: center;
+  font-size: 1.7rem;
+  padding: 4rem 0;
+  font-style: italic;
+}
+
+/* Responsivo */
+@media (max-width: 580px) {
+  .foto-usuario { width: 110px; height: 110px; }
+  .nome-usuario { font-size: 2.2rem; }
+  .bio { font-size: 1.5rem; padding: 1.4rem; }
+}
+
+/* ============= EDITAR PERFIL ============= */
+.page-title {
+  color: var(--marrom);
+  text-align: center;
+  font-size: 3.2rem;
+  margin: 2.5rem 0 3rem;
+  font-weight: 900;
+}
+
+.form-editar-perfil {
+  background: var(--marrom-escuro);
+  border: 2px solid var(--marrom);
+  border-radius: 1.8rem;
+  padding: 2.8rem;
+  max-width: 600px;
+  margin: 0 auto;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+}
+
+.form-editar-perfil label {
+  display: block;
+ font-size: 1.8rem;
+  color: var(--bege);
+  font-weight: bold;
+  margin-top: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.form-editar-perfil input,
+.form-editar-perfil textarea {
+  width: 100%;
+  padding: 1.3rem;
+  background: rgba(71,43,27,0.3);
+  border: 2px solid var(--marrom);
+  border-radius: 1.2rem;
+  color: var(--texto);
+  font-size: 1.5rem;
+  font-family: 'Roboto', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.form-editar-perfil input:focus,
+.form-editar-perfil textarea:focus {
+  outline: none;
+  border-color: var(--bege);
+  background: rgba(71,43,27,0.5);
+}
+
+.form-editar-perfil input::placeholder,
+.form-editar-perfil textarea::placeholder {
+  color: #aaa;
+}
+
+.form-editar-perfil textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.botoes-edit {
+  display: flex;
+  gap: 1.6rem;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.botao-voltar,
+.botao-salvar {
+  padding: 1.2rem 3rem;
+  border-radius: 3rem;
+  font-weight: bold;
+  font-size: 1.6rem;
+  text-decoration: none;
+  text-align: center;
+  min-width: 160px;
+  transition: all 0.3s ease;
+}
+
+.botao-voltar {
+  background: transparent;
+  color: var(--texto-claro);
+  border: 2px solid var(--marrom);
+}
+
+.botao-voltar:hover {
+  background: var(--marrom);
+  color: var(--bege);
+  border-color: var(--bege);
+}
+
+.botao-salvar {
+  background: var(--marrom);
+  color: var(--bege);
+  border: 2px solid var(--marrom);
+  cursor: pointer;
+}
+
+.botao-salvar:hover {
+  background: var(--bege);
+  color: var(--marrom-escuro);
+  border-color: var(--bege);
+  transform: translateY(-3px);
+}
+
+/* Responsivo */
+@media (max-width: 580px) {
+  .form-editar-perfil {
+    padding: 2rem;
+  }
+  .page-title {
+    font-size: 2.8rem;
+  }
+  .botoes-edit {
+    flex-direction: column;
+  }
+  .botao-voltar,
+  .botao-salvar {
+    width: 100%;
+  }
+}
+
+
+
+/* ============= PÁGINA LOGIN ============= */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+  padding: 2rem 0;
+}
+
+.card-login {
+  background: var(--marrom-escuro);
+  border: 3px solid var(--marrom);
+  border-radius: 2rem;
+  padding: 3.5rem 3rem;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+  transition: all 0.4s ease;
+}
+
+.card-login:hover {
+  border-color: var(--bege);
+  transform: translateY(-8px);
+}
+
+.card-login h1 {
+  color: var(--bege);
+  font-size: 3.2rem;
+  font-weight: 900;
+  margin-bottom: 2.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-login input {
+  width: 100%;
+  padding: 1.5rem;
+  margin: 1.2rem 0;
+  background: rgba(71,43,27,0.35);
+  border: 2px solid var(--marrom);
+  border-radius: 1.4rem;
+  color: var(--texto);
+  font-size: 1.6rem;
+  transition: all 0.3s ease;
+}
+
+.card-login input:focus {
+  outline: none;
+  border-color: var(--bege);
+  background: rgba(71,43,27,0.5);
+}
+
+.card-login input::placeholder {
+  color: #999;
+}
+
+.btn-entrar {
+  width: 100%;
+  background: var(--marrom);
+  color: var(--bege);
+  border: 3px solid var(--marrom);
+  padding: 1.4rem;
+  margin: 2rem 0 1.5rem;
+  border-radius: 3rem;
+  font-size: 1.8rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.btn-entrar:hover {
+  background: var(--bege);
+  color: var(--marrom-escuro);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(71,43,27,0.4);
+}
+
+.links-login {
+  margin-top: 2rem;
+}
+
+.links-login p {
+  color: var(--texto-claro);
+  font-size: 1.5rem;
+  margin: 1rem 0;
+}
+
+.links-login a {
+  color: var(--bege);
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.links-login a:hover {
+  text-decoration: underline;
+  color: var(--texto);
+}
+
+/* Responsivo */
+@media (max-width: 580px) {
+  .card-login {
+    padding: 2.5rem 2rem;
+    margin: 1rem;
+  }
+  .card-login h1 {
+    font-size: 2.8rem;
+  }
+}
+
+
+
+/* ============= PÁGINA CADASTRO ============= */
+.cadastro-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 75vh;
+  padding: 3rem 0;
+}
+
+.card-cadastro {
+  background: var(--marrom-escuro);
+  border: 3px solid var(--marrom);
+  border-radius: 2.2rem;
+  padding: 4rem 3.5rem;
+  width: 100%;
+  max-width: 460px;
+  text-align: center;
+  box-shadow: 0 18px 45px rgba(0,0,0,0.75);
+  transition: all 0.4s ease;
+}
+
+.card-cadastro:hover {
+  border-color: var(--bege);
+  transform: translateY(-10px);
+}
+
+.title-cadastro {
+  color: var(--bege);
+  font-size: 3.4rem;
+  font-weight: 900;
+  margin-bottom: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.form-cadastro label {
+  display: block;
+  text-align: left;
+  color: var(--bege);
+  font-weight: bold;
+  font-size: 1.6rem;
+  margin: 2rem 0 0.8rem;
+}
+
+.form-cadastro input {
+  width: 100%;
+  padding: 1.5rem;
+  background: rgba(71,43,27,0.35);
+  border: 2px solid var(--marrom);
+  border-radius: 1.5rem;
+  color: var(--texto);
+  font-size: 1.6rem;
+  transition: all 0.3s ease;
+}
+
+.form-cadastro input:focus {
+  outline: none;
+  border-color: var(--bege);
+  background: rgba(71,43,27,0.55);
+}
+
+.form-cadastro input::placeholder {
+  color: #888;
+}
+
+.btn-criar {
+  width: 100%;
+  background: var(--marrom);
+  color: var(--bege);
+  border: 3px solid var(--marrom);
+  padding: 1.6rem;
+  margin: 2.8rem 0 2rem;
+  border-radius: 3.5rem;
+  font-size: 1.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  text-transform: uppercase;
+}
+
+.btn-criar:hover {
+  background: var(--bege);
+  color: var(--marrom-escuro);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(71,43,27,0.5);
+}
+
+.links-cadastro {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+}
+
+.links-cadastro p {
+  color: var(--texto-claro);
+  margin: 1rem 0;
+}
+
+.links-cadastro a {
+  color: var(--bege);
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.links-cadastro a:hover {
+  text-decoration: underline;
+  color: var(--texto);
+}
+
+/* Responsivo */
+@media (max-width: 580px) {
+  .card-cadastro {
+    padding: 3rem 2rem;
+    margin: 1rem;
+  }
+  .title-cadastro {
+    font-size: 2.8rem;
+  }
+  .btn-criar {
+    font-size: 1.7rem;
+    padding: 1.4rem;
+  }
+}
+
+
+
+
+
+/* ============= FOOTER ============= */
+.rodape {
+  text-align: center;
+  padding: 1em;
+  background: var(--marrom);
+  color: var(--bege);
+  font-size: 1.2em;
+  font-weight: bold;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 4px solid var(--marrom-escuro);
+}
+
+/* ============= RESPONSIVO ============= */
+@media (max-width: 580px) {
+  .header {
+    height: 6.5rem;
+    padding: 0 1rem;
+  }
+  .header img {
+    width: 130px;
+  }
+  .menu {
+    gap: 1rem;
+  }
+  .menu a {
+    font-size: 1.35rem;
+    padding: 0.6rem 1rem;
+  }
+  .user-item img {
+    width: 54px;
+    height: 54px;
+  }
+  .title_regras {
+    font-size: 2.4rem;
+  }
+  .regra {
+    font-size: 1.8rem;
+  }
+}

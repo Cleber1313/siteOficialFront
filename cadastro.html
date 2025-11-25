@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - Forum Rap-BR</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="header">
+  <img src="logo.oficial.png" alt="Logo Rap-BR">
+  <nav class="nav_header">
+    <ul class="menu">
+      <li class="options"><a href="index.html">Home</a></li>
+      <li class="options"><a href="comunidade.html">Comunidade</a></li>
+      <li class="options"><a href="regras.html">Regras</a></li>
+      <li class="options"><a href="perfil.html">Perfil</a></li>
+      <li class="lifoco"><a href="entrar.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="cadastro-container">
+  <div class="card-cadastro">
+    <h1 class="title-cadastro">Criar Conta no Fórum</h1>
+
+    <form class="form-cadastro" id="registerForm" autocomplete="off">
+      <label for="username">Nome de usuário</label>
+      <input type="text" name="username" placeholder="@mc_raiz" autocomplete="off" required>
+
+      <label for="full_name">Nome completo (opcional)</label>
+      <input type="text" name="full_name" placeholder="João Silva" autocomplete="off">
+
+      <label for="email">E-mail</label>
+      <input type="email" name="email" placeholder="mc@email.com" autocomplete="off" required>
+
+      <label for="password">Senha</label>
+      <input type="password" name="password" minlength="6" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+
+      <label for="confirm_password">Confirmar senha</label>
+      <input type="password" name="confirm_password" placeholder="Repetir senha" autocomplete="new-password" required>
+
+      <button type="submit" class="btn-criar">Criar Conta</button>
+    </form>
+
+    <div class="links-cadastro">
+      <p>Já tem conta? <a href="entrar.html">Fazer login</a></p>
+      <p>Ao criar conta você aceita nossas <a href="regras.html">Regras</a></p>
+    </div>
+  </div>
+</div>
+
+<footer class="rodape">
+  <p>© 2025 Forum Rap-BR | Feito por Clebinho underground</p>
+</footer>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  
+  if (data.password !== data.confirm_password) {
+    return alert('As senhas não coincidem!');
+  }
+
+  const res = await fetch('/api/register', {   // <<-- TEM A BARRA NA FRENTE
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+
+  const json = await res.json();
+  alert(json.message);
+  if (json.success) {
+    location.href = '/index.html';   // <<-- também com barra
+  }
+});
+</script>
+
+</body>
+</html>

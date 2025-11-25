@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forum Rap-BR</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Estilos de demonstração para posts */
+    .form_post{display:block;margin:20px auto;max-width:680px;} /* Deixado como 'block' para demonstrar o formulário */
+    .like-btn {background:none;border:none;font-size:20px;cursor:pointer;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:20px;transition:0.3s;}
+    .like-btn:hover {background:rgba(233,30,99,0.1);}
+    .like-btn.liked {color:#e91e63;}
+    .like-btn.liked:hover {background:rgba(233,30,99,0.2);}
+    .comments-section {margin-top:15px;display:block;background:#111;padding:15px;border-radius:12px;} /* Deixado como 'block' para mostrar comentários abertos */
+    .comment-item {margin-bottom:10px;padding:8px;border-bottom:1px solid #333;}
+    .comment-form {display:flex;gap:10px;margin-top:10px;}
+    .comment-form input {flex-grow:1;padding:8px;border-radius:20px;border:none;background:#333;color:#fff;}
+    .comment-form button {background:#e91e63;color:#fff;border:none;padding:8px 15px;border-radius:20px;cursor:pointer;}
+    .post-media { max-width: 100%; height: auto; border-radius: 8px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <img src="logo.oficial.png" alt="Logo Rap-BR">
+  <nav class="nav_header">
+    <ul class="menu">
+      <li class="lifoco"><a href="index.html">Home</a></li>
+      <li class="options"><a href="comunidade.html">Comunidade</a></li>
+      <li class="options"><a href="regras.html">Regras</a></li>
+      <li class="options"><a href="perfil.html">Perfil</a></li>
+      <li class="options"><a href="entrar.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="form_post">
+    <div class="post_header">
+      <img src="https://via.placeholder.com/80?text=MC" alt="Avatar" id="avatar">
+      <p id="nomeUser">@mc_lendario</p>
+    </div>
+    <div class="post_body">
+      <textarea id="texto" placeholder="O que você está pensando? Diga seu flow..."></textarea>
+    </div>
+    <div class="post_footer">
+      <button id="btnMidia">🖼️ Mídia</button>
+      <input type="file" id="midia" accept="image/*,video/*" style="display: none;">
+      <button id="publicar">Publicar</button>
+    </div>
+  </div>
+
+  <div class="feed" id="feedPosts">
+
+    <article class="post-card">
+      <div class="post-header">
+        <img src="https://via.placeholder.com/80?text=MC" alt="@mc_lendario">
+        <div class="user-info">
+          <h4><a href="perfil.html?u=mc_lendario">@mc_lendario</a></h4>
+          <span>25/11/2025, 08:30</span>
+        </div>
+      </div>
+      <div class="post-content">
+        <p>Qual o melhor álbum de rap nacional de todos os tempos? Pra mim, 'Sobrevivendo no Inferno' é indiscutível, mas 'O Lado Certo da Vida Errada' chega perto. 🔥</p>
+      </div>
+      <img src="https://via.placeholder.com/680x400?text=Capa+Album+Rap" class="post-media">
+      <div class="post-actions">
+        <button class="like-btn liked" >
+          <span class="like-icon">❤️</span> <span>157 Curtidas</span>
+        </button>
+        <button class="comment-btn">Comentários (12)</button>
+      </div>
+      <div class="comments-section" style="display:block;">
+        <div class="comment-item">
+          <strong>@beatmaker_sp:</strong> Concordo, Sobrevivendo é a base. Mas a fase do Racionais nos anos 90 é de ouro!
+        </div>
+        <div class="comment-item">
+          <strong>@flow_pesado:</strong> 'A Viagem' do Sabotage também é essencial!
+        </div>
+        <form class="comment-form">
+          <input type="text" placeholder="Escreva um comentário..." required>
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="post-header">
+        <img src="https://via.placeholder.com/80?text=ADM" alt="@admin_flow">
+        <div class="user-info">
+          <h4>@admin_flow <span style="color: gold;">(Admin)</span></h4>
+          <span>24/11/2025, 15:45</span>
+        </div>
+      </div>
+      <div class="post-content">
+        <p>Lembrete a todos: Mantenham o respeito nos debates e sigam as regras do fórum! Qualquer abuso será moderado. Paz a todos e bom debate! 🎤</p>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn" >
+          <span class="like-icon">❤️</span> <span>55 Curtidas</span>
+        </button>
+        <button class="comment-btn">Comentários (5)</button>
+      </div>
+      <div class="comments-section">
+        <div class="comment-item">
+          <strong>@original_rap:</strong> Boa! O respeito é a chave.
+        </div>
+        <form class="comment-form">
+          <input type="text" placeholder="Escreva um comentário..." required>
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </article>
+
+    <article class="post-card">
+      <div class="post-header">
+        <img src="https://via.placeholder.com/80?text=U" alt="@underground_girl">
+        <div class="user-info">
+          <h4><a href="perfil.html?u=underground_girl">@underground_girl</a></h4>
+          <span>24/11/2025, 10:10</span>
+        </div>
+      </div>
+      <div class="post-content">
+        <p>Alguém tem recomendações de rap feminino da nova cena? Estou procurando artistas com letras fortes e produção de qualidade!</p>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn">
+          <span class="like-icon">❤️</span> <span>87 Curtidas</span>
+        </button>
+        <button class="comment-btn">Comentários (24)</button>
+      </div>
+      <div class="comments-section">
+        <div class="comment-item">
+          <strong>@flow_pesado:</strong> Dá uma conferida na Tássia Reis e na Karol de Souza!
+        </div>
+        <form class="comment-form">
+          <input type="text" placeholder="Escreva um comentário..." required>
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </article>
+    
+  </div>
+  </div>
+
+<footer class="rodape">
+  <p>© 2025 Forum Rap-BR | Feito por Clebinho underground</p>
+</footer>
+
+</body>
+</html>
